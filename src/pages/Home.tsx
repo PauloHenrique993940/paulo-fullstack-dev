@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -36,7 +36,6 @@ import {
 } from "react-icons/si";
 import { FaLinkedin as SiLinkedin } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa";
-import portrait from "@/assets/minhaFotoClara.jpg";
 import { projects } from "@/data/projects";
 import { profile, timeline, courses, skills, deliveries } from "@/data/profile";
 import { goTo } from "@/components/Nav";
@@ -168,8 +167,6 @@ function SectionTitle({
 
 function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const d = ready ? 0.1 : 1.4;
 
   return (
@@ -183,10 +180,15 @@ function Hero({ ready }: { ready: boolean }) {
             animate={{ opacity: 1 }}
             transition={{ delay: d, duration: 1 }}
           >
-            <i className="dot" /> Disponível para oportunidades · Salvador, BA
+            <i className="dot" /> EM BUSCA DA PRIMEIRA OPORTUNIDADE
           </motion.span>
+          <p className="hero-intro">
+            Olá, sou Paulo. Desenvolvedor fullstack júnior <span>↗</span>
+          </p>
           <h1 id="hero-title">
-            <Lines delay={d + 0.1}>{["Paulo Henrique", "Desenvolvedor Full Stack"]}</Lines>
+            <Lines delay={d + 0.1}>
+              {["Ideias em mente.", "Código na tela.", "Impacto no mundo."]}
+            </Lines>
           </h1>
           <motion.p
             className="hero-lead"
@@ -194,7 +196,9 @@ function Hero({ ready }: { ready: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease, delay: d + 0.7 }}
           >
-            {profile.objective}
+            Conecto interfaces a soluções de verdade.
+            <br />
+            Aprendendo todos os dias, criando com propósito e pronto para o próximo desafio.
           </motion.p>
           <motion.div
             className="hero-actions"
@@ -203,29 +207,59 @@ function Hero({ ready }: { ready: boolean }) {
             transition={{ duration: 1, ease, delay: d + 0.85 }}
           >
             <button type="button" className="btn btn-solid" onClick={() => goTo("projetos")}>
-              Ver projetos <ArrowRight size={16} />
+              Explore meus projetos <ArrowRight size={16} />
             </button>
-            <button type="button" className="btn btn-ghost" onClick={() => goTo("contato")}>
-              Vamos conversar
+            <button type="button" className="btn btn-ghost" onClick={() => goTo("sobre")}>
+              Um pouco sobre mim
             </button>
           </motion.div>
         </div>
 
-        <Tilt className="photo-tilt" max={8}>
-          <motion.figure
-            className="hero-photo"
-            style={{ y }}
-            initial={{ opacity: 0, clipPath: "inset(100% 0 0 0)" }}
-            animate={{ opacity: 1, clipPath: "inset(0% 0 0 0)" }}
-            transition={{ duration: 1.3, ease, delay: d + 0.2 }}
-          >
-            <img src={portrait} alt="Retrato de Paulo Henrique" />
-            <figcaption>
-              <strong>Paulo Henrique</strong>
-              <span>React · Node.js · TypeScript</span>
-            </figcaption>
-          </motion.figure>
-        </Tilt>
+        <motion.div
+          className="code-visual"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease, delay: d + 0.35 }}
+        >
+          <div className="code-window">
+            <div className="code-window-bar">
+              <span>developer.ts</span>
+              <span>● ● ●</span>
+            </div>
+            <pre>
+              <span className="line">
+                <b>01</b>
+                <em>// Construindo meu próximo capítulo</em>
+              </span>
+              <span className="line">
+                <b>02</b>
+                <strong>const</strong> developer = {"{"}
+              </span>
+              <span className="line">
+                <b>03</b>&nbsp; role: <i>&apos;Fullstack Junior&apos;</i>,
+              </span>
+              <span className="line">
+                <b>04</b>&nbsp; skills: [<i>&apos;React&apos;</i>, <i>&apos;Node.js&apos;</i>],
+              </span>
+              <span className="line">
+                <b>05</b>&nbsp; mindset: <i>&apos;Always learning&apos;</i>,
+              </span>
+              <span className="line">
+                <b>06</b>&nbsp; coffee: <strong>true</strong>,
+              </span>
+              <span className="line">
+                <b>07</b>
+                {"};"}
+              </span>
+              <span className="line">
+                <b>09</b>developer.<u>build</u>(<i>&apos;the future&apos;</i>);
+              </span>
+            </pre>
+          </div>
+          <div className="code-status">
+            <SiGithub size={16} /> main* <span>TypeScript</span>
+          </div>
+        </motion.div>
       </div>
 
       <motion.ul className="container stats" {...reveal()}>
@@ -641,7 +675,6 @@ export default function Home({ ready }: { ready: boolean }) {
   return (
     <>
       <Hero ready={ready} />
-      <ExploreCategories />
       <Projects />
       <Stack />
       <About />

@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 export const sections = [
-  { id: "inicio", label: "Início" },
-  { id: "projetos", label: "Projetos" },
-  { id: "stack", label: "Tecnologias" },
   { id: "sobre", label: "Sobre" },
+  { id: "projetos", label: "Projetos" },
+  { id: "stack", label: "Stack" },
+  { id: "contato", label: "Contato" },
 ];
 
 export function goTo(id: string) {
@@ -45,7 +45,7 @@ export function Nav() {
   return (
     <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
       <a href="#inicio" className="nav-brand" onClick={click("inicio")}>
-        <span>PH</span> <em>·</em> Paulo Henrique
+        <span>dev.</span>/ portfolio
       </a>
       <nav aria-label="Navegação principal" className="nav-links">
         {sections.map((s) => (
