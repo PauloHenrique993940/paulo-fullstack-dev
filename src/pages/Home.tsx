@@ -1,10 +1,38 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, ArrowRight, Mail, X, ExternalLink, Flame, Swords, Sparkles } from "lucide-react";
 import {
-  SiReact, SiNextdotjs, SiTypescript, SiJavascript, SiTailwindcss, SiNodedotjs, SiExpress, SiPostgresql,
-  SiPrisma, SiDocker, SiGithub, SiVercel, SiHtml5, SiSwagger, SiJsonwebtokens, SiMysql, SiGithubactions,
-  SiRailway, SiRender,
+  ArrowUpRight,
+  ArrowRight,
+  Mail,
+  X,
+  ExternalLink,
+  Flame,
+  Swords,
+  Sparkles,
+  Rocket,
+  Braces,
+  CalendarDays,
+} from "lucide-react";
+import {
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiJavascript,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiPostgresql,
+  SiPrisma,
+  SiDocker,
+  SiGithub,
+  SiVercel,
+  SiHtml5,
+  SiSwagger,
+  SiJsonwebtokens,
+  SiMysql,
+  SiGithubactions,
+  SiRailway,
+  SiRender,
 } from "react-icons/si";
 import { FaLinkedin as SiLinkedin } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa";
@@ -21,17 +49,38 @@ const WHATSAPP = "557193411990";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const technologies = [
-  { name: "React", Icon: SiReact }, { name: "Next.js", Icon: SiNextdotjs }, { name: "TypeScript", Icon: SiTypescript },
-  { name: "JavaScript", Icon: SiJavascript }, { name: "Tailwind", Icon: SiTailwindcss }, { name: "Node.js", Icon: SiNodedotjs },
-  { name: "Express", Icon: SiExpress }, { name: "PostgreSQL", Icon: SiPostgresql }, { name: "Prisma", Icon: SiPrisma },
-  { name: "Docker", Icon: SiDocker }, { name: "GitHub", Icon: SiGithub }, { name: "Vercel", Icon: SiVercel },
-  { name: "HTML & CSS", Icon: SiHtml5 }, { name: "Swagger", Icon: SiSwagger }, { name: "JWT", Icon: SiJsonwebtokens },
-  { name: "MySQL", Icon: SiMysql }, { name: "Actions", Icon: SiGithubactions }, { name: "Railway", Icon: SiRailway },
+  { name: "React", Icon: SiReact },
+  { name: "Next.js", Icon: SiNextdotjs },
+  { name: "TypeScript", Icon: SiTypescript },
+  { name: "JavaScript", Icon: SiJavascript },
+  { name: "Tailwind", Icon: SiTailwindcss },
+  { name: "Node.js", Icon: SiNodedotjs },
+  { name: "Express", Icon: SiExpress },
+  { name: "PostgreSQL", Icon: SiPostgresql },
+  { name: "Prisma", Icon: SiPrisma },
+  { name: "Docker", Icon: SiDocker },
+  { name: "GitHub", Icon: SiGithub },
+  { name: "Vercel", Icon: SiVercel },
+  { name: "HTML & CSS", Icon: SiHtml5 },
+  { name: "Swagger", Icon: SiSwagger },
+  { name: "JWT", Icon: SiJsonwebtokens },
+  { name: "MySQL", Icon: SiMysql },
+  { name: "Actions", Icon: SiGithubactions },
+  { name: "Railway", Icon: SiRailway },
   { name: "Render", Icon: SiRender },
 ];
 
-const featuredTitles = ["Almoxarifado 3D", "Vanguard", "playPipoca", "Almoxarif", "Sistema de Informações APS/AFM", "Rastreio de Encomendas", "Efood"];
-const isFullstack = (tags: string[]) => tags.some((t) => /fullstack|node|express|php|postgresql/i.test(t));
+const featuredTitles = [
+  "Almoxarifado 3D",
+  "Vanguard",
+  "playPipoca",
+  "Almoxarif",
+  "Sistema de Informações APS/AFM",
+  "Rastreio de Encomendas",
+  "Efood",
+];
+const isFullstack = (tags: string[]) =>
+  tags.some((t) => /fullstack|node|express|php|postgresql/i.test(t));
 type Filter = "Destaques" | "Full Stack" | "Front-end" | "Todos";
 const portals: { label: Filter; note: string; Icon: typeof Flame }[] = [
   { label: "Front-end", note: "Reino da interface", Icon: Sparkles },
@@ -52,7 +101,11 @@ function Lines({ children, delay = 0 }: { children: string[]; delay?: number }) 
     <>
       {children.map((line, i) => (
         <span className="mask" key={line}>
-          <motion.span initial={{ y: "105%" }} animate={{ y: 0 }} transition={{ duration: 1, ease, delay: delay + i * 0.12 }}>
+          <motion.span
+            initial={{ y: "105%" }}
+            animate={{ y: 0 }}
+            transition={{ duration: 1, ease, delay: delay + i * 0.12 }}
+          >
             {line}
           </motion.span>
         </span>
@@ -77,7 +130,12 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, to]);
-  return <span ref={ref}>{v}{suffix}</span>;
+  return (
+    <span ref={ref}>
+      {v}
+      {suffix}
+    </span>
+  );
 }
 
 function Img({ src, alt }: { src: string; alt: string }) {
@@ -89,10 +147,20 @@ function Img({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-function SectionTitle({ index, kicker, children }: { index: string; kicker: string; children: React.ReactNode }) {
+function SectionTitle({
+  index,
+  kicker,
+  children,
+}: {
+  index: string;
+  kicker: string;
+  children: React.ReactNode;
+}) {
   return (
     <motion.div className="section-title" {...reveal()}>
-      <span className="kicker"><b>{index}</b> {kicker}</span>
+      <span className="kicker">
+        <b>{index}</b> {kicker}
+      </span>
       <h2>{children}</h2>
     </motion.div>
   );
@@ -109,38 +177,82 @@ function Hero({ ready }: { ready: boolean }) {
       <div className="hero-bg" aria-hidden="true" />
       <div className="container hero-grid">
         <div className="hero-copy">
-          <motion.span className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: d, duration: 1 }}>
-            <i className="dot" /> FIGHTER SELECTED · PLAYER 1
+          <motion.span
+            className="kicker"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: d, duration: 1 }}
+          >
+            <i className="dot" /> Disponível para oportunidades · Salvador, BA
           </motion.span>
           <h1 id="hero-title">
-            <Lines delay={d + 0.1}>{["Paulo Henrique", "Desenvolvedor", "Full Stack"]}</Lines>
+            <Lines delay={d + 0.1}>{["Paulo Henrique", "Desenvolvedor Full Stack"]}</Lines>
           </h1>
-          <motion.p className="hero-lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: d + 0.7 }}>
+          <motion.p
+            className="hero-lead"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease, delay: d + 0.7 }}
+          >
             {profile.objective}
           </motion.p>
-          <motion.div className="hero-actions" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: d + 0.85 }}>
-            <button type="button" className="btn btn-solid" onClick={() => goTo("projetos")}>Ver projetos <ArrowRight size={16} /></button>
-            <button type="button" className="btn btn-ghost" onClick={() => goTo("contato")}>Vamos conversar</button>
+          <motion.div
+            className="hero-actions"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease, delay: d + 0.85 }}
+          >
+            <button type="button" className="btn btn-solid" onClick={() => goTo("projetos")}>
+              Ver projetos <ArrowRight size={16} />
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => goTo("contato")}>
+              Vamos conversar
+            </button>
           </motion.div>
-          <p className="drive-hint"><span>ENTER</span> SELECT <span>↓ ↑</span> MOVE <span>ESC</span> BACK</p>
         </div>
 
         <Tilt className="photo-tilt" max={8}>
-          <motion.figure className="hero-photo" style={{ y }} initial={{ opacity: 0, clipPath: "inset(100% 0 0 0)" }} animate={{ opacity: 1, clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.3, ease, delay: d + 0.2 }}>
+          <motion.figure
+            className="hero-photo"
+            style={{ y }}
+            initial={{ opacity: 0, clipPath: "inset(100% 0 0 0)" }}
+            animate={{ opacity: 1, clipPath: "inset(0% 0 0 0)" }}
+            transition={{ duration: 1.3, ease, delay: d + 0.2 }}
+          >
             <img src={portrait} alt="Retrato de Paulo Henrique" />
             <figcaption>
               <strong>Paulo Henrique</strong>
-              <span>FULL STACK WARRIOR · SALVADOR, BA</span>
+              <span>React · Node.js · TypeScript</span>
             </figcaption>
           </motion.figure>
         </Tilt>
       </div>
 
       <motion.ul className="container stats" {...reveal()}>
-        <li><strong><Counter to={projects.length} /></strong><span>Projetos</span></li>
-        <li><strong><Counter to={technologies.length} /></strong><span>Tecnologias</span></li>
-        <li><strong><Counter to={6} suffix="+" /></strong><span>Anos de experiência em operações</span></li>
-        <li><strong><Counter to={courses.length} /></strong><span>Cursos concluidos</span></li>
+        <li>
+          <strong>
+            <Counter to={projects.length} />
+          </strong>
+          <span>Projetos</span>
+        </li>
+        <li>
+          <strong>
+            <Counter to={technologies.length} />
+          </strong>
+          <span>Tecnologias</span>
+        </li>
+        <li>
+          <strong>
+            <Counter to={6} suffix="+" />
+          </strong>
+          <span>Anos de experiência em operações</span>
+        </li>
+        <li>
+          <strong>
+            <Counter to={courses.length} />
+          </strong>
+          <span>Cursos concluidos</span>
+        </li>
       </motion.ul>
     </section>
   );
@@ -158,7 +270,14 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   }, [onClose]);
 
   return (
-    <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} onClick={onClose}>
+    <motion.div
+      className="modal-backdrop"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35 }}
+      onClick={onClose}
+    >
       <motion.article
         className="modal"
         role="dialog"
@@ -170,23 +289,54 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         transition={{ duration: 0.6, ease }}
         onClick={(e) => e.stopPropagation()}
       >
-        <button type="button" className="modal-close" onClick={onClose} aria-label="Fechar"><X size={18} /></button>
+        <button type="button" className="modal-close" onClick={onClose} aria-label="Fechar">
+          <X size={18} />
+        </button>
         <Img src={project.img} alt={`Prévia do projeto ${project.title}`} />
         <div className="modal-body">
-          <span className="kicker">{project.year} · {project.sub}</span>
+          <span className="kicker">
+            {project.year} · {project.sub}
+          </span>
           <h3 id="modal-title">{project.title}</h3>
           <dl>
-            <div><dt>Desafio</dt><dd>{project.problem}</dd></div>
-            <div><dt>Solução</dt><dd>{project.solution}</dd></div>
-            <div><dt>Resultado</dt><dd>{project.result}</dd></div>
+            <div>
+              <dt>Desafio</dt>
+              <dd>{project.problem}</dd>
+            </div>
+            <div>
+              <dt>Solução</dt>
+              <dd>{project.solution}</dd>
+            </div>
+            <div>
+              <dt>Resultado</dt>
+              <dd>{project.result}</dd>
+            </div>
           </dl>
-          <ul className="tags">{project.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+          <ul className="tags">
+            {project.tags.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
           <div className="hero-actions">
             {project.deploy && project.deploy !== "#" && (
-              <a className="btn btn-solid" href={project.deploy} target="_blank" rel="noopener noreferrer">Ver online <ExternalLink size={15} /></a>
+              <a
+                className="btn btn-solid"
+                href={project.deploy}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver online <ExternalLink size={15} />
+              </a>
             )}
             {project.github && (
-              <a className="btn btn-ghost" href={project.github} target="_blank" rel="noopener noreferrer"><SiGithub size={15} /> Código</a>
+              <a
+                className="btn btn-ghost"
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <SiGithub size={15} /> Código
+              </a>
             )}
           </div>
         </div>
@@ -195,47 +345,136 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   );
 }
 
+function ExploreCategories() {
+  const categories = [
+    {
+      title: "Projetos",
+      description: "Aplicações completas, interfaces e soluções full stack.",
+      link: "projetos",
+      action: "Ver projetos",
+      Icon: Rocket,
+    },
+    {
+      title: "Tecnologias",
+      description: "Stack de desenvolvimento, ferramentas e práticas.",
+      link: "stack",
+      action: "Ver stack",
+      Icon: Braces,
+    },
+    {
+      title: "Experiência",
+      description: "Formação, carreira e certificações profissionais.",
+      link: "sobre",
+      action: "Conhecer trajetória",
+      Icon: CalendarDays,
+    },
+  ];
+
+  return (
+    <section className="category-section" aria-labelledby="categorias-title">
+      <div className="container">
+        <h2 id="categorias-title">Explore por categoria</h2>
+        <div className="category-grid">
+          {categories.map(({ title, description, link, action, Icon }) => (
+            <article className="category-card" key={title}>
+              <div className="category-icon" aria-hidden="true">
+                <Icon strokeWidth={1.35} />
+              </div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <button type="button" onClick={() => goTo(link)}>
+                {action} <ArrowRight size={15} />
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Projects() {
   const [filter, setFilter] = useState<Filter>("Destaques");
   const [open, setOpen] = useState<Project | null>(null);
   const list = projects.filter((p) =>
-    filter === "Destaques" ? featuredTitles.includes(p.title)
-      : filter === "Full Stack" ? isFullstack(p.tags)
-      : filter === "Front-end" ? !isFullstack(p.tags)
-      : true,
+    filter === "Destaques"
+      ? featuredTitles.includes(p.title)
+      : filter === "Full Stack"
+        ? isFullstack(p.tags)
+        : filter === "Front-end"
+          ? !isFullstack(p.tags)
+          : true,
   );
 
   return (
     <section className="section" id="projetos" aria-labelledby="projetos-title">
       <div className="container">
-        <SectionTitle index="01" kicker="SELECT YOUR OPPONENT"><span id="projetos-title">Choose your <em>fighter</em></span></SectionTitle>
-        <p className="section-intro">Cada projeto traz um desafio diferente. Escolha um combatente para conhecer suas habilidades, estratégia e resultado.</p>
-        <motion.div className="portal-route" role="tablist" aria-label="Portais de projetos" {...reveal(0.1)}>
-          <div className="portal-bridge" aria-hidden="true"><i /><i /><i /></div>
+        <SectionTitle index="01" kicker="Projetos">
+          <span id="projetos-title">
+            Projetos <em>selecionados</em>
+          </span>
+        </SectionTitle>
+        <p className="section-intro">
+          Aplicações com problema definido, tecnologias aplicadas e entregas reais — do planejamento
+          à interface e aos dados.
+        </p>
+        <motion.div
+          className="filters"
+          role="tablist"
+          aria-label="Filtrar projetos"
+          {...reveal(0.1)}
+        >
           {portals.map(({ label, note, Icon }, index) => (
-            <button key={label} type="button" role="tab" aria-selected={filter === label} onClick={() => setFilter(label)} className={`project-portal ${filter === label ? "is-active" : ""}`}>
-              <span className="portal-art" aria-hidden="true"><i className="portal-halo" /><i className="portal-core" /><i className="portal-sparks" /><Icon className="portal-icon" size={21} /></span>
-              <span className="portal-step">PORTAL 0{index + 1}</span>
-              <strong>{label}</strong>
-              <small>{note}</small>
+            <button
+              key={label}
+              type="button"
+              role="tab"
+              aria-selected={filter === label}
+              onClick={() => setFilter(label)}
+              className={`filter-button ${filter === label ? "is-active" : ""}`}
+            >
+              {filter === label && <motion.span layoutId="active-filter" className="pill" />}
+              <Icon size={15} aria-hidden="true" />
+              <span>{label}</span>
             </button>
           ))}
         </motion.div>
 
-        <div className="portal-interior">
-          <div className="portal-interior-title"><span className="portal-live" /><div><small>PORTAL ABERTO</small><h3>{filter} <em>·</em> {String(list.length).padStart(2, "0")} projetos</h3></div></div>
+        <div className="project-list">
+          <div className="project-list-title">
+            <small>Projetos em destaque</small>
+            <h3>
+              {filter} <em>·</em> {String(list.length).padStart(2, "0")}
+            </h3>
+          </div>
           <motion.ul className="grid" layout>
             <AnimatePresence mode="popLayout">
               {list.map((p, i) => (
-                <motion.li key={p.title} layout initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.6, ease, delay: Math.min(i, 5) * 0.05 }}>
+                <motion.li
+                  key={p.title}
+                  layout
+                  initial={{ opacity: 0, y: 30, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.6, ease, delay: Math.min(i, 5) * 0.05 }}
+                >
                   <Tilt className="card-tilt" max={7}>
-                    <button type="button" className="card" onClick={() => setOpen(p)} aria-label={`Abrir detalhes de ${p.title}`}>
+                    <button
+                      type="button"
+                      className="card"
+                      onClick={() => setOpen(p)}
+                      aria-label={`Abrir detalhes de ${p.title}`}
+                    >
                       <Img src={p.img} alt="" />
                       <div className="card-body">
-                        <span className="card-meta"><Flame size={13} /> PORTAL {p.n} | {p.year}</span>
+                        <span className="card-meta">
+                          <Flame size={13} /> PORTAL {p.n} | {p.year}
+                        </span>
                         <h3>{p.title}</h3>
                         <p>{p.sub}</p>
-                        <span className="card-arrow"><ArrowUpRight size={18} /></span>
+                        <span className="card-arrow">
+                          <ArrowUpRight size={18} />
+                        </span>
                       </div>
                     </button>
                   </Tilt>
@@ -245,23 +484,32 @@ function Projects() {
           </motion.ul>
         </div>
       </div>
-      <AnimatePresence>{open && <ProjectModal project={open} onClose={() => setOpen(null)} />}</AnimatePresence>
+      <AnimatePresence>
+        {open && <ProjectModal project={open} onClose={() => setOpen(null)} />}
+      </AnimatePresence>
     </section>
   );
 }
 
 function Stack() {
-  const n = technologies.length;
   return (
     <section className="section" id="stack" aria-labelledby="stack-title">
       <div className="container">
-        <SectionTitle index="02" kicker="SPECIAL MOVES"><span id="stack-title">My <em>arsenal</em></span></SectionTitle>
+        <SectionTitle index="02" kicker="Tecnologias">
+          <span id="stack-title">
+            Stack de <em>desenvolvimento</em>
+          </span>
+        </SectionTitle>
       </div>
-      <div className="carousel3d" role="img" aria-label={`Tecnologias: ${technologies.map((t) => t.name).join(", ")}`}>
-        <div className="carousel3d-ring">
-          {technologies.map(({ name, Icon }, i) => (
-            <div key={name} className="carousel3d-item" style={{ transform: `rotateY(${(360 / n) * i}deg) translateZ(var(--radius))` }}>
-              <Icon size={34} />
+      <div
+        className="technology-strip"
+        role="img"
+        aria-label={`Tecnologias: ${technologies.map((t) => t.name).join(", ")}`}
+      >
+        <div className="technology-strip-track">
+          {[...technologies, ...technologies].map(({ name, Icon }, i) => (
+            <div className="technology-card" key={`${name}-${i}`}>
+              <Icon size={38} strokeWidth={1.2} />
               <span>{name}</span>
             </div>
           ))}
@@ -271,7 +519,13 @@ function Stack() {
         {skills.map((s, i) => (
           <motion.div key={s.title} className="skill" {...reveal(i * 0.08)}>
             <h3>{s.title}</h3>
-            <ul>{s.tags.map((t) => <li key={t}><Swords size={13} /> {t}</li>)}</ul>
+            <ul>
+              {s.tags.map((t) => (
+                <li key={t}>
+                  <Swords size={13} /> {t}
+                </li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>
@@ -283,12 +537,18 @@ function About() {
   return (
     <section className="section" id="sobre" aria-labelledby="sobre-title">
       <div className="container">
-        <SectionTitle index="03" kicker="FIGHTER BIO"><span id="sobre-title">My <em>story</em></span></SectionTitle>
+        <SectionTitle index="03" kicker="Sobre mim">
+          <span id="sobre-title">
+            Experiência e <em>formação</em>
+          </span>
+        </SectionTitle>
         <div className="about">
           <motion.div {...reveal()}>
             <p className="about-lead">{profile.summary}</p>
             <ul className="deliveries">
-              {deliveries.map((d) => <li key={d}>{d}</li>)}
+              {deliveries.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
             </ul>
           </motion.div>
           <ol className="timeline">
@@ -305,7 +565,11 @@ function About() {
           <h3>Cursos e certificações</h3>
           <ul>
             {courses.map((c) => (
-              <li key={c.title}><span>{c.year}</span><strong>{c.title}</strong><em>{c.institution}</em></li>
+              <li key={c.title}>
+                <span>{c.year}</span>
+                <strong>{c.title}</strong>
+                <em>{c.institution}</em>
+              </li>
             ))}
           </ul>
         </motion.div>
@@ -328,18 +592,45 @@ function Contact() {
   return (
     <section className="section contact" id="contato" aria-labelledby="contato-title">
       <div className="container">
-        <motion.span className="kicker" {...reveal()}><b>04</b> Contato</motion.span>
-        <motion.h2 id="contato-title" {...reveal(0.1)}>Vamos criar algo <em>extraordinário</em> juntos?</motion.h2>
+        <motion.span className="kicker" {...reveal()}>
+          <b>04</b> Contato
+        </motion.span>
+        <motion.h2 id="contato-title" {...reveal(0.1)}>
+          Vamos criar algo <em>extraordinário</em> juntos?
+        </motion.h2>
         <motion.div className="contact-actions" {...reveal(0.2)}>
-          <a className="btn btn-solid btn-lg" href={`mailto:${EMAIL}`}><Mail size={18} /> Fatality: enviar e-mail</a>
-          <a className="btn btn-whatsapp btn-lg" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer" aria-label="Chamar Paulo no WhatsApp">
-            <FaWhatsapp size={20} /> WhatsApp: 71 93411-990 <Flame size={17} className="whatsapp-flame" aria-hidden="true" />
+          <a className="btn btn-solid btn-lg" href={`mailto:${EMAIL}`}>
+            <Mail size={18} /> Enviar e-mail
           </a>
-          <button type="button" className="btn btn-ghost btn-lg" onClick={copy}>{copied ? "E-mail copiado ✓" : EMAIL}</button>
+          <a
+            className="btn btn-whatsapp btn-lg"
+            href={`https://wa.me/${WHATSAPP}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chamar Paulo no WhatsApp"
+          >
+            <FaWhatsapp size={20} /> WhatsApp: 71 93411-990{" "}
+            <Flame size={17} className="whatsapp-flame" aria-hidden="true" />
+          </a>
+          <button type="button" className="btn btn-ghost btn-lg" onClick={copy}>
+            {copied ? "E-mail copiado ✓" : EMAIL}
+          </button>
         </motion.div>
         <motion.div className="socials" {...reveal(0.3)}>
-          <a href="https://github.com/PauloHenrique993940" target="_blank" rel="noopener noreferrer"><SiGithub size={18} /> GitHub</a>
-          <a href="https://www.linkedin.com/in/paulohenriquefranca/" target="_blank" rel="noopener noreferrer"><SiLinkedin size={18} /> LinkedIn</a>
+          <a
+            href="https://github.com/PauloHenrique993940"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <SiGithub size={18} /> GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/paulohenriquefranca/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <SiLinkedin size={18} /> LinkedIn
+          </a>
         </motion.div>
       </div>
     </section>
@@ -350,6 +641,7 @@ export default function Home({ ready }: { ready: boolean }) {
   return (
     <>
       <Hero ready={ready} />
+      <ExploreCategories />
       <Projects />
       <Stack />
       <About />

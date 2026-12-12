@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Heart, Flame } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export const sections = [
   { id: "inicio", label: "Início" },
@@ -44,16 +44,18 @@ export function Nav() {
 
   return (
     <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="fight-hud" aria-label="Select your fighter">
-        <strong><Heart size={13} /> PLAYER 1</strong><div className="life-bar"><i /></div>
-        <span className="versus">VS</span><div className="life-bar enemy"><i /></div><strong>BOSS <Flame size={13} /></strong>
-      </div>
       <a href="#inicio" className="nav-brand" onClick={click("inicio")}>
         <span>PH</span> <em>·</em> Paulo Henrique
       </a>
       <nav aria-label="Navegação principal" className="nav-links">
         {sections.map((s) => (
-          <a key={s.id} href={`#${s.id}`} onClick={click(s.id)} className={active === s.id ? "is-active" : ""} aria-current={active === s.id ? "true" : undefined}>
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            onClick={click(s.id)}
+            className={active === s.id ? "is-active" : ""}
+            aria-current={active === s.id ? "true" : undefined}
+          >
             {s.label}
           </a>
         ))}
