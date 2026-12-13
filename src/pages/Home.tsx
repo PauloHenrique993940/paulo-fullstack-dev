@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -12,6 +12,8 @@ import {
   Rocket,
   Braces,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   SiReact,
@@ -40,6 +42,9 @@ import { projects } from "@/data/projects";
 import { profile, timeline, courses, skills, deliveries } from "@/data/profile";
 import { goTo } from "@/components/Nav";
 import { Tilt } from "@/components/Tilt";
+import pauloAvatar from "@/assets/paulo-avatar-editorial.png";
+import pauloSplitAvatar from "@/assets/paulo-avatar-split.png";
+import pauloPhoto from "@/assets/minhaFotoClara.jpg";
 
 type Project = (typeof projects)[number];
 
@@ -113,30 +118,6 @@ function Lines({ children, delay = 0 }: { children: string[]; delay?: number }) 
   );
 }
 
-function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    const start = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / 1600);
-      setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, to]);
-  return (
-    <span ref={ref}>
-      {v}
-      {suffix}
-    </span>
-  );
-}
-
 function Img({ src, alt }: { src: string; alt: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
@@ -165,133 +146,40 @@ function SectionTitle({
   );
 }
 
-function Hero({ ready }: { ready: boolean }) {
-  const ref = useRef<HTMLElement>(null);
-  const d = ready ? 0.1 : 1.4;
-
+function Hero() {
+  const featured = projects.slice(0, 3);
+  const heroSkills = technologies.filter(({ name }) => ["React", "TypeScript", "Node.js", "PostgreSQL", "Next.js", "Docker"].includes(name));
   return (
-    <section className="hero" id="inicio" ref={ref} aria-labelledby="hero-title">
-      <div className="hero-bg" aria-hidden="true" />
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <motion.span
-            className="kicker"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: d, duration: 1 }}
-          >
-            <i className="dot" /> EM BUSCA DA PRIMEIRA OPORTUNIDADE
-          </motion.span>
-          <p className="hero-intro">
-            Olá, sou Paulo. Desenvolvedor fullstack júnior <span>↗</span>
-          </p>
-          <h1 id="hero-title">
-            <Lines delay={d + 0.1}>
-              {["Ideias em mente.", "Código na tela.", "Impacto no mundo."]}
-            </Lines>
-          </h1>
-          <motion.p
-            className="hero-lead"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease, delay: d + 0.7 }}
-          >
-            Conecto interfaces a soluções de verdade.
-            <br />
-            Aprendendo todos os dias, criando com propósito e pronto para o próximo desafio.
-          </motion.p>
-          <motion.div
-            className="hero-actions"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease, delay: d + 0.85 }}
-          >
-            <button type="button" className="btn btn-solid" onClick={() => goTo("projetos")}>
-              Explore meus projetos <ArrowRight size={16} />
-            </button>
-            <button type="button" className="btn btn-ghost" onClick={() => goTo("sobre")}>
-              Um pouco sobre mim
-            </button>
-          </motion.div>
-        </div>
-
-        <motion.div
-          className="code-visual"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease, delay: d + 0.35 }}
-        >
-          <div className="code-window">
-            <div className="code-window-bar">
-              <span>developer.ts</span>
-              <span>● ● ●</span>
-            </div>
-            <pre>
-              <span className="line">
-                <b>01</b>
-                <em>// Construindo meu próximo capítulo</em>
-              </span>
-              <span className="line">
-                <b>02</b>
-                <strong>const</strong> developer = {"{"}
-              </span>
-              <span className="line">
-                <b>03</b>&nbsp; role: <i>&apos;Fullstack Junior&apos;</i>,
-              </span>
-              <span className="line">
-                <b>04</b>&nbsp; skills: [<i>&apos;React&apos;</i>, <i>&apos;Node.js&apos;</i>],
-              </span>
-              <span className="line">
-                <b>05</b>&nbsp; mindset: <i>&apos;Always learning&apos;</i>,
-              </span>
-              <span className="line">
-                <b>06</b>&nbsp; coffee: <strong>true</strong>,
-              </span>
-              <span className="line">
-                <b>07</b>
-                {"};"}
-              </span>
-              <span className="line">
-                <b>09</b>developer.<u>build</u>(<i>&apos;the future&apos;</i>);
-              </span>
-            </pre>
-          </div>
-          <div className="code-status">
-            <SiGithub size={16} /> main* <span>TypeScript</span>
-          </div>
-        </motion.div>
+    <section className="hero portfolio-hero" id="inicio" aria-labelledby="hero-title">
+      <div className="portfolio-cover">
+        <div className="cover-caption"><span>DESENVOLVEDOR FULL STACK</span><span>PORTF&#211;LIO &#183; 2026</span></div>
+        <h1 id="hero-title">PORTF&#211;LIO<span className="cover-avatar"><img src={pauloAvatar} alt="Avatar ilustrado de Paulo Henrique" /></span></h1>
+        <div className="cover-symbols" aria-hidden="true">&#10035; &#10022; &#10047;</div>
       </div>
-
-      <motion.ul className="container stats" {...reveal()}>
-        <li>
-          <strong>
-            <Counter to={projects.length} />
-          </strong>
-          <span>Projetos</span>
-        </li>
-        <li>
-          <strong>
-            <Counter to={technologies.length} />
-          </strong>
-          <span>Tecnologias</span>
-        </li>
-        <li>
-          <strong>
-            <Counter to={6} suffix="+" />
-          </strong>
-          <span>Anos de experiência em operações</span>
-        </li>
-        <li>
-          <strong>
-            <Counter to={courses.length} />
-          </strong>
-          <span>Cursos concluidos</span>
-        </li>
-      </motion.ul>
+      <div className="profile-sheet container" id="sobre">
+        <figure className="profile-photo-card"><img src={pauloPhoto} alt="Retrato pessoal de Paulo Henrique" /><figcaption>PAULO HENRIQUE &#183; DESENVOLVEDOR</figcaption></figure>
+        <div className="profile-copy">
+          <span className="kicker">OL&#193;, EU SOU PAULO</span>
+          <h2>Construo experi&#234;ncias digitais <em>que fazem sentido.</em></h2>
+          <p>Desenvolvedor Full Stack formado em An&#225;lise e Desenvolvimento de Sistemas. Crio aplica&#231;&#245;es web, interfaces responsivas e APIs que resolvem problemas reais.</p>
+          <button type="button" className="btn btn-solid" onClick={() => goTo("projetos")}>Conhe&#231;a meus projetos <ArrowRight size={16} /></button>
+        </div>
+        <aside className="profile-aside">
+          <h3>TECNOLOGIAS</h3>
+          <ul className="hero-skills">{heroSkills.map(({ name, Icon }) => <li key={name} title={name}><Icon aria-hidden="true" /><span>{name}</span></li>)}</ul>
+          <h3>EXPERI&#202;NCIA</h3>
+          <p><strong>2020 &#8212; atual</strong><br />Opera&#231;&#245;es e gest&#227;o patrimonial</p>
+          <p><strong>Forma&#231;&#227;o</strong><br />An&#225;lise e Desenvolvimento de Sistemas</p>
+        </aside>
+      </div>
+      <div className="portfolio-marquee" aria-hidden="true"><span>DESIGN &#183; CODIGO &#183; EXPERIENCIA &#10035; DESIGN &#183; CODIGO &#183; EXPERIENCIA &#10035;</span><img className="rotating-avatar" src={pauloSplitAvatar} alt="" /></div>
+      <div className="hero-projects container">
+        <h2>PROJETOS EM DESTAQUE</h2>
+        <div className="hero-polaroids">{featured.map((project, index) => <button type="button" className={`hero-polaroid polaroid-${index + 1}`} key={project.title} onClick={() => goTo("projetos")}><img src={project.img} alt={`Project preview: ${project.title}`} /><span>{project.title}</span><small>{project.sub}</small></button>)}</div>
+      </div>
     </section>
   );
 }
-
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -505,7 +393,7 @@ function Projects() {
                           <Flame size={13} /> PORTAL {p.n} | {p.year}
                         </span>
                         <h3>{p.title}</h3>
-                        <p>{p.sub}</p>
+                        <p>{p.problem}</p>
                         <span className="card-arrow">
                           <ArrowUpRight size={18} />
                         </span>
@@ -526,6 +414,26 @@ function Projects() {
 }
 
 function Stack() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const descriptions = [
+    "Componentes, acessibilidade e interfaces que se adaptam a diferentes telas.",
+    "Servi\u00e7os, integra\u00e7\u00e3o entre sistemas e persist\u00eancia de dados.",
+    "Valida\u00e7\u00e3o, documenta\u00e7\u00e3o e testes para entregar mudan\u00e7as com confian\u00e7a.",
+    "Ambientes, versionamento e publica\u00e7\u00e3o de aplica\u00e7\u00f5es.",
+  ];
+  const iconGroups = [
+    ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind", "HTML & CSS", "Vercel"],
+    ["Node.js", "Express", "PostgreSQL", "Prisma", "MySQL", "Railway", "Render"],
+    ["Swagger", "JWT", "Actions", "GitHub", "TypeScript", "React"],
+    ["Docker", "GitHub", "Actions", "Vercel", "Railway", "Render"],
+  ];
+  const moveCarousel = (direction: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const slide = track.querySelector<HTMLElement>(".skill-slide");
+    track.scrollBy({ left: direction * ((slide?.offsetWidth ?? 320) + 20), behavior: "smooth" });
+  };
+
   return (
     <section className="section" id="stack" aria-labelledby="stack-title">
       <div className="container">
@@ -549,19 +457,47 @@ function Stack() {
           ))}
         </div>
       </div>
-      <div className="container skills">
-        {skills.map((s, i) => (
-          <motion.div key={s.title} className="skill" {...reveal(i * 0.08)}>
-            <h3>{s.title}</h3>
-            <ul>
-              {s.tags.map((t) => (
-                <li key={t}>
-                  <Swords size={13} /> {t}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ))}
+      <div className="container skills-carousel-wrap">
+        <button className="carousel-control carousel-control-prev" type="button" aria-label="Categorias anteriores" onClick={() => moveCarousel(-1)}>
+          <ChevronLeft size={19} />
+        </button>
+        <div className="skills-carousel" ref={trackRef} tabIndex={0} aria-label="Carrossel de tecnologias">
+          {skills.map((s, i) => {
+            const orbitIcons = iconGroups[i]
+              .map((name) => technologies.find((technology) => technology.name === name))
+              .filter((technology): technology is (typeof technologies)[number] => Boolean(technology));
+            return (
+            <motion.article key={s.title} className="skill skill-slide" {...reveal(i * 0.08)}>
+              <div className="skill-copy">
+                <span className="kicker">STACK / {String(i + 1).padStart(2, "0")}</span>
+                <h3>{s.title}</h3>
+                <p>{descriptions[i]}</p>
+                <ul>
+                  {s.tags.map((t) => (
+                    <li key={t}><Swords size={13} /> {t}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="skill-icon-stage" role="img" aria-label={`Ícones giratórios: ${orbitIcons.map(({ name }) => name).join(", ")}`}>
+                <div className="skill-icon-ring">
+                  {orbitIcons.map(({ name, Icon }, iconIndex) => (
+                    <div
+                      className="skill-orbit-icon"
+                      key={name}
+                      style={{ transform: `translate(-50%, -50%) rotateY(${(iconIndex * 360) / orbitIcons.length}deg) translateZ(var(--orbit-radius))` }}
+                    >
+                      <Icon size={31} aria-hidden="true" />
+                      <span>{name}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.article>
+          );})}
+        </div>
+        <button className="carousel-control carousel-control-next" type="button" aria-label="Próximas categorias" onClick={() => moveCarousel(1)}>
+          <ChevronRight size={19} />
+        </button>
       </div>
     </section>
   );
@@ -569,7 +505,7 @@ function Stack() {
 
 function About() {
   return (
-    <section className="section" id="sobre" aria-labelledby="sobre-title">
+    <section className="section" id="formacao" aria-labelledby="sobre-title">
       <div className="container">
         <SectionTitle index="03" kicker="Sobre mim">
           <span id="sobre-title">
@@ -674,7 +610,7 @@ function Contact() {
 export default function Home({ ready }: { ready: boolean }) {
   return (
     <>
-      <Hero ready={ready} />
+      <Hero />
       <Projects />
       <Stack />
       <About />
