@@ -1,9 +1,9 @@
 export const profile = {
   name: "Paulo Henrique Ferreira França",
   summary:
-    "Desenvolvedor Full Stack, formado em Análise e Desenvolvimento de Sistemas, com experiência prática na construção de aplicações web com React.js, Next.js, TypeScript, Node.js, Express.js, PostgreSQL, Prisma ORM e APIs REST. Desenvolvo interfaces responsivas, integração de sistemas, autenticação, modelagem de dados, testes automatizados e deploy com Docker, Vercel e Railway.",
+    "Profissional de tecnologia formado em Análise e Desenvolvimento de Sistemas, com foco em UI/UX e desenvolvimento Front-end. Em projetos práticos, conecto fluxos e protótipos no Figma a interfaces com HTML semântico, CSS3 (Flexbox e Grid), JavaScript, React e Next.js. Também trabalho com TypeScript e integração de APIs REST, priorizando responsividade, acessibilidade e clareza de uso.",
   objective:
-    "Atuar como Desenvolvedor Full Stack, com foco em React.js, Node.js, TypeScript, aplicações web, APIs REST e integração de sistemas.",
+    "Atuar como UI/UX Designer e Desenvolvedor Front-end Júnior, transformando fluxos e protótipos em interfaces responsivas, acessíveis e funcionais com HTML, CSS, JavaScript e React.",
 };
 
 export const timeline = [
@@ -41,9 +41,12 @@ export const skills = [
       "Next.js",
       "TypeScript",
       "JavaScript",
+      "Figma",
       "HTML5",
       "CSS3",
+      "Flexbox e Grid",
       "Tailwind CSS",
+      "Acessibilidade Web",
       "Redux Toolkit",
       "Bootstrap",
       "Sass/SCSS",
@@ -81,8 +84,8 @@ export const skills = [
 ];
 
 export const deliveries = [
-  "Plataforma Full Stack para gestão de estoque, patrimônio e inventário.",
-  "Painel operacional com dashboards, autenticação e APIs REST.",
-  "Automação de regras de status para controle de processos, materiais e entregas.",
-  "Aplicações com testes automatizados, documentação de APIs e deploy.",
+  "Fluxos e protótipos de interface no Figma, com hierarquia visual orientada às necessidades das pessoas usuárias.",
+  "Implementação responsiva com HTML semântico, CSS3, Flexbox, Grid e componentes React reutilizáveis.",
+  "Integração de interfaces com APIs REST, considerando feedback e diferentes estados da aplicação.",
+  "Boas práticas de acessibilidade, incluindo navegação por teclado, foco visível, contraste e estrutura semântica.",
 ];

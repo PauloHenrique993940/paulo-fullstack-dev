@@ -26,6 +26,7 @@ import {
   SiPostgresql,
   SiPrisma,
   SiDocker,
+  SiFigma,
   SiGithub,
   SiVercel,
   SiHtml5,
@@ -53,6 +54,7 @@ const WHATSAPP = "557193411990";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const technologies = [
+  { name: "Figma", Icon: SiFigma },
   { name: "React", Icon: SiReact },
   { name: "Next.js", Icon: SiNextdotjs },
   { name: "TypeScript", Icon: SiTypescript },
@@ -148,20 +150,20 @@ function SectionTitle({
 
 function Hero() {
   const featured = projects.slice(0, 3);
-  const heroSkills = technologies.filter(({ name }) => ["React", "TypeScript", "Node.js", "PostgreSQL", "Next.js", "Docker"].includes(name));
+  const heroSkills = technologies.filter(({ name }) => ["Figma", "React", "TypeScript", "JavaScript", "HTML & CSS", "Next.js"].includes(name));
   return (
     <section className="hero portfolio-hero" id="inicio" aria-labelledby="hero-title">
       <div className="portfolio-cover">
-        <div className="cover-caption"><span>DESENVOLVEDOR FULL STACK</span><span>PORTF&#211;LIO &#183; 2026</span></div>
+        <div className="cover-caption"><span>UI/UX DESIGN &#183; FRONT-END</span><span>PORTF&#211;LIO &#183; 2026</span></div>
         <h1 id="hero-title">PORTF&#211;LIO<span className="cover-avatar"><img src={pauloAvatar} alt="Avatar ilustrado de Paulo Henrique" /></span></h1>
         <div className="cover-symbols" aria-hidden="true">&#10035; &#10022; &#10047;</div>
       </div>
       <div className="profile-sheet container" id="sobre">
-        <figure className="profile-photo-card"><img src={pauloPhoto} alt="Retrato pessoal de Paulo Henrique" /><figcaption>PAULO HENRIQUE &#183; DESENVOLVEDOR</figcaption></figure>
+        <figure className="profile-photo-card"><img src={pauloPhoto} alt="Retrato pessoal de Paulo Henrique" /><figcaption>PAULO HENRIQUE &#183; UI/UX &amp; FRONT-END</figcaption></figure>
         <div className="profile-copy">
           <span className="kicker">OL&#193;, EU SOU PAULO</span>
-          <h2>Construo experi&#234;ncias digitais <em>que fazem sentido.</em></h2>
-          <p>Desenvolvedor Full Stack formado em An&#225;lise e Desenvolvimento de Sistemas. Crio aplica&#231;&#245;es web, interfaces responsivas e APIs que resolvem problemas reais.</p>
+          <h2>Conecto design e tecnologia para criar <em>interfaces que fazem sentido.</em></h2>
+          <p>Transformo fluxos e prot&#243;tipos no Figma em interfaces responsivas com HTML sem&#226;ntico, CSS3 (Flexbox e Grid), JavaScript e React. Integro APIs REST e priorizo acessibilidade, feedback claro e usabilidade em diferentes telas.</p>
           <button type="button" className="btn btn-solid" onClick={() => goTo("projetos")}>Conhe&#231;a meus projetos <ArrowRight size={16} /></button>
         </div>
         <aside className="profile-aside">
@@ -271,14 +273,14 @@ function ExploreCategories() {
   const categories = [
     {
       title: "Projetos",
-      description: "Aplicações completas, interfaces e soluções full stack.",
+      description: "Sites, dashboards e aplicações com atenção à UI/UX, à usabilidade e ao front-end responsivo.",
       link: "projetos",
       action: "Ver projetos",
       Icon: Rocket,
     },
     {
       title: "Tecnologias",
-      description: "Stack de desenvolvimento, ferramentas e práticas.",
+      description: "Ferramentas e fundamentos que uso para prototipar interfaces e implementá-las em React.",
       link: "stack",
       action: "Ver stack",
       Icon: Braces,
@@ -337,8 +339,8 @@ function Projects() {
           </span>
         </SectionTitle>
         <p className="section-intro">
-          Aplicações com problema definido, tecnologias aplicadas e entregas reais — do planejamento
-          à interface e aos dados.
+          Cases que apresentam o problema, as decisões de interface e a implementação: do fluxo e protótipo
+          à experiência responsiva, aos estados da tela e ao consumo de APIs REST.
         </p>
         <motion.div
           className="filters"
@@ -416,13 +418,13 @@ function Projects() {
 function Stack() {
   const trackRef = useRef<HTMLDivElement>(null);
   const descriptions = [
-    "Componentes, acessibilidade e interfaces que se adaptam a diferentes telas.",
+    "Figma, React, HTML semântico e CSS3 para interfaces responsivas, acessíveis e reutilizáveis.",
     "Servi\u00e7os, integra\u00e7\u00e3o entre sistemas e persist\u00eancia de dados.",
-    "Valida\u00e7\u00e3o, documenta\u00e7\u00e3o e testes para entregar mudan\u00e7as com confian\u00e7a.",
+    "Acessibilidade, valida\u00e7\u00e3o e testes para entregar interfaces compreens\u00edveis com confian\u00e7a.",
     "Ambientes, versionamento e publica\u00e7\u00e3o de aplica\u00e7\u00f5es.",
   ];
   const iconGroups = [
-    ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind", "HTML & CSS", "Vercel"],
+    ["Figma", "React", "Next.js", "TypeScript", "JavaScript", "Tailwind", "HTML & CSS"],
     ["Node.js", "Express", "PostgreSQL", "Prisma", "MySQL", "Railway", "Render"],
     ["Swagger", "JWT", "Actions", "GitHub", "TypeScript", "React"],
     ["Docker", "GitHub", "Actions", "Vercel", "Railway", "Render"],
