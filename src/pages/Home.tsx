@@ -12,8 +12,11 @@ import {
   Rocket,
   Braces,
   CalendarDays,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Handshake,
+  Target,
 } from "lucide-react";
 import {
   SiReact,
@@ -40,18 +43,28 @@ import {
 import { FaLinkedin as SiLinkedin } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa";
 import { projects } from "@/data/projects";
-import { profile, timeline, courses, skills, deliveries } from "@/data/profile";
+import {
+  profile,
+  timeline,
+  courses,
+  skills,
+  technologyDetails,
+  deliveries,
+} from "@/data/profile";
 import { goTo } from "@/components/Nav";
 import { Tilt } from "@/components/Tilt";
 import pauloAvatar from "@/assets/paulo-avatar-editorial.png";
-import pauloSplitAvatar from "@/assets/paulo-avatar-split.png";
-import pauloPhoto from "@/assets/minhaFotoClara.jpg";
 
 type Project = (typeof projects)[number];
 
 const EMAIL = "paulohenriqueferreirafranca2@gmail.com";
 const WHATSAPP = "557193411990";
 const ease = [0.22, 1, 0.36, 1] as const;
+const getProject = (title: string): Project => {
+  const project = projects.find((item) => item.title === title);
+  if (!project) throw new Error(`Projeto de referência não encontrado: ${title}`);
+  return project;
+};
 
 const technologies = [
   { name: "Figma", Icon: SiFigma },
@@ -74,6 +87,48 @@ const technologies = [
   { name: "Actions", Icon: SiGithubactions },
   { name: "Railway", Icon: SiRailway },
   { name: "Render", Icon: SiRender },
+];
+
+const heroServices = [
+  {
+    id: "design",
+    label: "UI/UX",
+    Icon: SiFigma,
+    category: "DESIGN & PROTÓTIPOS",
+    title: "Design de interfaces",
+    description:
+      "Planejo fluxos, organizo conteúdo e prototipo telas no Figma para reduzir dúvidas antes do desenvolvimento.",
+    implementation:
+      "Em projetos como Vanguard, aplico hierarquia visual, navegação e chamadas claras para conduzir a experiência.",
+    technologies: ["Figma", "Fluxos", "Prototipação"],
+    project: getProject("Vanguard"),
+  },
+  {
+    id: "responsive",
+    label: "Sites responsivos",
+    Icon: SiReact,
+    category: "FRONT-END",
+    title: "Sites e aplicações responsivas",
+    description:
+      "Crio interfaces acessíveis que se adaptam a diferentes telas, com componentes reutilizáveis e estados claros.",
+    implementation:
+      "No playPipoca, implementei catálogo, busca, filtros, favoritos e detalhes usando React, TypeScript e Sass.",
+    technologies: ["React", "TypeScript", "Sass"],
+    project: getProject("playPipoca"),
+  },
+  {
+    id: "apis",
+    label: "APIs REST",
+    Icon: Braces,
+    category: "INTEGRAÇÃO FULL STACK",
+    title: "Integração com APIs REST",
+    description:
+      "Conecto interface e serviços para consultar, validar e atualizar dados com respostas claras para quem usa.",
+    implementation:
+      "No Nexus Games, conectei o catálogo a uma API REST em Express, documentada no Swagger, para apoiar a jornada de compra.",
+    technologies: ["Express", "REST", "Swagger"],
+    project: getProject("Nexus Games"),
+  },
 ];
 
 const featuredTitles = [
@@ -101,24 +156,6 @@ const reveal = (delay = 0) => ({
   viewport: { once: true, amount: 0.2 },
   transition: { duration: 1, ease, delay },
 });
-
-function Lines({ children, delay = 0 }: { children: string[]; delay?: number }) {
-  return (
-    <>
-      {children.map((line, i) => (
-        <span className="mask" key={line}>
-          <motion.span
-            initial={{ y: "105%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1, ease, delay: delay + i * 0.12 }}
-          >
-            {line}
-          </motion.span>
-        </span>
-      ))}
-    </>
-  );
-}
 
 function Img({ src, alt }: { src: string; alt: string }) {
   const [loaded, setLoaded] = useState(false);
@@ -149,36 +186,123 @@ function SectionTitle({
 }
 
 function Hero() {
-  const featured = projects.slice(0, 3);
-  const heroSkills = technologies.filter(({ name }) => ["Figma", "React", "TypeScript", "JavaScript", "HTML & CSS", "Next.js"].includes(name));
+  const [activeService, setActiveService] = useState(0);
+  const service = heroServices[activeService];
+
   return (
     <section className="hero portfolio-hero" id="inicio" aria-labelledby="hero-title">
-      <div className="portfolio-cover">
-        <div className="cover-caption"><span>UI/UX DESIGN &#183; FRONT-END</span><span>PORTF&#211;LIO &#183; 2026</span></div>
-        <h1 id="hero-title">PORTF&#211;LIO<span className="cover-avatar"><img src={pauloAvatar} alt="Avatar ilustrado de Paulo Henrique" /></span></h1>
-        <div className="cover-symbols" aria-hidden="true">&#10035; &#10022; &#10047;</div>
-      </div>
-      <div className="profile-sheet container" id="sobre">
-        <figure className="profile-photo-card"><img src={pauloPhoto} alt="Retrato pessoal de Paulo Henrique" /><figcaption>PAULO HENRIQUE &#183; UI/UX &amp; FRONT-END</figcaption></figure>
-        <div className="profile-copy">
-          <span className="kicker">OL&#193;, EU SOU PAULO</span>
-          <h2>Conecto design e tecnologia para criar <em>interfaces que fazem sentido.</em></h2>
-          <p>Transformo fluxos e prot&#243;tipos no Figma em interfaces responsivas com HTML sem&#226;ntico, CSS3 (Flexbox e Grid), JavaScript e React. Integro APIs REST e priorizo acessibilidade, feedback claro e usabilidade em diferentes telas.</p>
-          <button type="button" className="btn btn-solid" onClick={() => goTo("projetos")}>Conhe&#231;a meus projetos <ArrowRight size={16} /></button>
+      <div className="hero-layout container">
+        <div className="hero-copy" id="sobre">
+          <span className="kicker"><span className="dot" /> UI/UX DESIGN · FRONT-END · FULL STACK</span>
+          <h1 id="hero-title">
+            Olá! Eu sou Paulo.<br />
+            UI/UX Designer<br />
+            <em>Front-end</em> &amp;<br />
+            <em>Full Stack</em>
+          </h1>
+          <p>
+            Uno fluxos e protótipos no Figma a interfaces responsivas em React, com foco em
+            acessibilidade, clareza e boas experiências.
+          </p>
+          <div className="hero-actions">
+            <button type="button" className="btn btn-solid" onClick={() => goTo("projetos")}>
+              Conheça meus projetos <ArrowRight size={16} />
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => goTo("contato")}>
+              Vamos conversar <ArrowUpRight size={16} />
+            </button>
+          </div>
+          <div className="hero-services-card">
+            <div className="hero-services-heading">
+              <div>
+                <span className="kicker">O QUE EU FAÇO</span>
+                <h2>Da ideia à entrega</h2>
+              </div>
+              <span className="hero-services-count">
+                {String(activeService + 1).padStart(2, "0")} / {String(heroServices.length).padStart(2, "0")}
+              </span>
+            </div>
+            <div className="hero-service-tabs" role="group" aria-label="Áreas de atuação">
+              {heroServices.map(({ id, label, Icon }, index) => (
+                <button
+                  type="button"
+                  key={id}
+                  className={activeService === index ? "is-active" : ""}
+                  aria-pressed={activeService === index}
+                  onClick={() => setActiveService(index)}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                className="hero-service-panel"
+                key={service.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="hero-service-copy">
+                  <span className="hero-service-category">{service.category}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <p className="hero-service-implementation">{service.implementation}</p>
+                  <ul>
+                    {service.technologies.map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
+                </div>
+                <button
+                  type="button"
+                  className="hero-service-preview"
+                  onClick={() => goTo("projetos")}
+                  aria-label={`Ver projeto ${service.project.title}`}
+                >
+                  <img src={service.project.img} alt="" />
+                  <span className="hero-service-project-info">
+                    <small>PROJETO RELACIONADO</small>
+                    <strong>{service.project.title}</strong>
+                    <span>{service.project.sub}</span>
+                  </span>
+                  <span className="hero-service-project-arrow" aria-hidden="true">
+                    <ArrowUpRight size={17} />
+                  </span>
+                </button>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
-        <aside className="profile-aside">
-          <h3>TECNOLOGIAS</h3>
-          <ul className="hero-skills">{heroSkills.map(({ name, Icon }) => <li key={name} title={name}><Icon aria-hidden="true" /><span>{name}</span></li>)}</ul>
-          <h3>EXPERI&#202;NCIA</h3>
-          <p><strong>2020 &#8212; atual</strong><br />Opera&#231;&#245;es e gest&#227;o patrimonial</p>
-          <p><strong>Forma&#231;&#227;o</strong><br />An&#225;lise e Desenvolvimento de Sistemas</p>
-        </aside>
+        <div className="hero-art">
+          <span className="hero-art-orbit" aria-hidden="true" />
+          <span className="hero-art-shape hero-art-shape-blue" aria-hidden="true" />
+          <span className="hero-art-shape hero-art-shape-yellow" aria-hidden="true" />
+          <span className="hero-art-spark hero-art-spark-one" aria-hidden="true">✳</span>
+          <span className="hero-art-spark hero-art-spark-two" aria-hidden="true">✦</span>
+          <span className="hero-art-sticker" aria-hidden="true">IDEIA <b>↘</b> INTERFACE</span>
+          <img src={pauloAvatar} alt="Retrato ilustrado de Paulo Henrique" />
+          <span className="hero-float hero-float-top">Design com propósito</span>
+          <span className="hero-float hero-float-bottom">React · TypeScript</span>
+          <span className="hero-art-caption" aria-hidden="true">PH / SALVADOR · BA</span>
+        </div>
       </div>
-      <div className="portfolio-marquee" aria-hidden="true"><span>DESIGN &#183; CODIGO &#183; EXPERIENCIA &#10035; DESIGN &#183; CODIGO &#183; EXPERIENCIA &#10035;</span><img className="rotating-avatar" src={pauloSplitAvatar} alt="" /></div>
-      <div className="hero-projects container">
-        <h2>PROJETOS EM DESTAQUE</h2>
-        <div className="hero-polaroids">{featured.map((project, index) => <button type="button" className={`hero-polaroid polaroid-${index + 1}`} key={project.title} onClick={() => goTo("projetos")}><img src={project.img} alt={`Project preview: ${project.title}`} /><span>{project.title}</span><small>{project.sub}</small></button>)}</div>
-      </div>
+      <ul className="hero-stats container" aria-label="Resumo profissional">
+        <li>
+          <span className="hero-stat-ring">{projects.length}</span>
+          <span><strong>Projetos</strong> no portfólio</span>
+        </li>
+        <li>
+          <span className="hero-stat-ring">{technologies.length}</span>
+          <span><strong>Tecnologias</strong> no dia a dia</span>
+        </li>
+        <li>
+          <span className="hero-stat-ring">2020</span>
+          <span><strong>Experiência</strong> profissional</span>
+        </li>
+      </ul>
     </section>
   );
 }
@@ -415,6 +539,138 @@ function Projects() {
   );
 }
 
+function Impact() {
+  const examples = [
+    {
+      number: "01",
+      title: "Almoxarif",
+      type: "FULL STACK · GESTÃO",
+      description:
+        "Plataforma para estoque, inventário e movimentações, com React, APIs em Node.js e Express e banco PostgreSQL.",
+    },
+    {
+      number: "02",
+      title: "Almoxarifado 3D",
+      type: "THREE.JS · OPERAÇÃO",
+      description:
+        "Planejador interativo para testar a disposição de prateleiras e itens em um espaço 3D antes de reorganizar o ambiente real.",
+    },
+    {
+      number: "03",
+      title: "Nexus Games",
+      type: "FULL STACK · API REST",
+      description:
+        "Loja demonstrativa com catálogo, filtros, carrinho e checkout, conectando uma interface React a serviços em Express.",
+    },
+  ];
+  const softSkills = [
+    "Comunicação clara",
+    "Colaboração",
+    "Organização",
+    "Responsabilidade",
+    "Escuta ativa",
+    "Abertura a feedback",
+  ];
+  const hardSkills = [
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "Node.js & Express",
+    "APIs REST",
+    "PostgreSQL",
+    "Figma",
+    "Jest & Cypress",
+  ];
+
+  return (
+    <section className="section impact-section" id="valor" aria-labelledby="valor-title">
+      <div className="container">
+        <SectionTitle index="02" kicker="Minha história com tecnologia">
+          <span id="valor-title">
+            Da operação à TI: uma transição construída <em>na prática.</em>
+          </span>
+        </SectionTitle>
+        <div className="impact-intro">
+          <div>
+            <p>
+              Minha história com Tecnologia da Informação começou fora de uma equipe de
+              desenvolvimento. Desde 2020, trabalho com operações, controle patrimonial e
+              acompanhamento de equipes. Ao lidar com estoque, movimentações e processos que
+              precisam funcionar todos os dias, passei a me interessar por como sistemas podem
+              organizar informações e tornar o trabalho mais claro e confiável. A curiosidade virou
+              um objetivo profissional.
+            </p>
+            <p>
+              Para fazer essa transição com base sólida, concluí Análise e Desenvolvimento de
+              Sistemas em 2024 e levei os estudos para a prática. Crio projetos do fluxo e protótipo
+              no Figma até a interface e as APIs. No Almoxarif, conectei minha vivência em operações
+              a uma plataforma de gestão; no Almoxarifado 3D, explorei o planejamento visual de
+              espaços; e, no Nexus Games, integrei uma loja demonstrativa a serviços full stack.
+            </p>
+            <p>
+              Busco minha primeira oportunidade profissional em TI. Embora ainda não tenha atuado
+              formalmente em uma equipe de desenvolvimento, trago experiência de trabalho,
+              responsabilidade, organização e colaboração. Quero somar com comunicação clara,
+              escuta e disposição para aprender com feedback, ajudando a transformar necessidades
+              reais em soluções acessíveis, confiáveis e úteis para o negócio.
+            </p>
+          </div>
+          <aside className="impact-callout">
+            <Target size={24} aria-hidden="true" />
+            <h3>Tecnologia conectada à realidade</h3>
+            <p>
+              Conhecer a rotina de estoque me ajuda a projetar ferramentas pensando no fluxo de
+              trabalho, nas pessoas e no resultado — não só na tela.
+            </p>
+          </aside>
+        </div>
+
+        <div className="impact-projects">
+          <div className="impact-subtitle">
+            <span className="kicker">PROJETOS QUE COMPROVAM NA PRÁTICA</span>
+            <p>Ideias que tirei do papel para resolver problemas e exercitar produto de ponta a ponta.</p>
+          </div>
+          <div className="impact-project-grid">
+            {examples.map((example) => (
+              <motion.article className="impact-project" key={example.title} {...reveal()}>
+                <span className="impact-project-number">{example.number}</span>
+                <span className="impact-project-type">{example.type}</span>
+                <h3>{example.title}</h3>
+                <p>{example.description}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+
+        <div className="impact-skills">
+          <article className="impact-skill-card">
+            <span className="impact-skill-icon"><Handshake aria-hidden="true" /></span>
+            <div>
+              <span className="kicker">SOFT SKILLS</span>
+              <h3>Como trabalho com pessoas</h3>
+              <p>Competências desenvolvidas na rotina profissional e que levo para cada colaboração.</p>
+              <ul className="impact-tags">
+                {softSkills.map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+            </div>
+          </article>
+          <article className="impact-skill-card">
+            <span className="impact-skill-icon"><Braces aria-hidden="true" /></span>
+            <div>
+              <span className="kicker">HARD SKILLS</span>
+              <h3>Como transformo ideias em produto</h3>
+              <p>Ferramentas e fundamentos aplicados nos meus projetos de interface e full stack.</p>
+              <ul className="impact-tags">
+                {hardSkills.map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Stack() {
   const trackRef = useRef<HTMLDivElement>(null);
   const descriptions = [
@@ -439,7 +695,7 @@ function Stack() {
   return (
     <section className="section" id="stack" aria-labelledby="stack-title">
       <div className="container">
-        <SectionTitle index="02" kicker="Tecnologias">
+        <SectionTitle index="03" kicker="Tecnologias">
           <span id="stack-title">
             Stack de <em>desenvolvimento</em>
           </span>
@@ -501,6 +757,61 @@ function Stack() {
           <ChevronRight size={19} />
         </button>
       </div>
+      <TechnologyGuide />
+    </section>
+  );
+}
+
+function TechnologyGuide() {
+  return (
+    <section className="technology-guide" aria-labelledby="technology-guide-title">
+      <div className="container">
+        <div className="technology-guide-heading">
+          <span className="kicker">NA PRÁTICA</span>
+          <h3 id="technology-guide-title">O que cada tecnologia faz — e como eu a aplico</h3>
+          <p>
+            Abra cada item para ver sua função e exemplos dos projetos. Quando ainda não há um case
+            publicado, deixo isso claro.
+          </p>
+        </div>
+        <div className="technology-guide-grid">
+          {skills.map((group, groupIndex) => (
+            <article className="technology-guide-group" key={group.title}>
+              <span className="technology-guide-index">
+                STACK / {String(groupIndex + 1).padStart(2, "0")}
+              </span>
+              <h4>{group.title}</h4>
+              <div className="technology-detail-list">
+                {group.tags.map((tag, tagIndex) => {
+                  const detail = technologyDetails[tag];
+                  return (
+                    <details
+                      className="technology-detail"
+                      key={tag}
+                      open={tagIndex === 0}
+                    >
+                      <summary>
+                        <span>{tag}</span>
+                        <ChevronDown size={15} aria-hidden="true" />
+                      </summary>
+                      <div className="technology-detail-copy">
+                        <p>
+                          <strong>O que faz</strong>
+                          {detail.purpose}
+                        </p>
+                        <p>
+                          <strong>Como apliquei</strong>
+                          {detail.application}
+                        </p>
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -509,7 +820,7 @@ function About() {
   return (
     <section className="section" id="formacao" aria-labelledby="sobre-title">
       <div className="container">
-        <SectionTitle index="03" kicker="Sobre mim">
+        <SectionTitle index="04" kicker="Sobre mim">
           <span id="sobre-title">
             Experiência e <em>formação</em>
           </span>
@@ -565,7 +876,7 @@ function Contact() {
     <section className="section contact" id="contato" aria-labelledby="contato-title">
       <div className="container">
         <motion.span className="kicker" {...reveal()}>
-          <b>04</b> Contato
+          <b>05</b> Contato
         </motion.span>
         <motion.h2 id="contato-title" {...reveal(0.1)}>
           Vamos criar algo <em>extraordinário</em> juntos?
@@ -609,11 +920,12 @@ function Contact() {
   );
 }
 
-export default function Home({ ready }: { ready: boolean }) {
+export default function Home() {
   return (
     <>
       <Hero />
       <Projects />
+      <Impact />
       <Stack />
       <About />
       <Contact />

@@ -35,7 +35,7 @@ export default function App() {
       </a>
       <Nav />
       <main id="conteudo" tabIndex={-1}>
-        <Home ready={ready} />
+        <Home />
       </main>
       <Footer />
     </MotionConfig>
