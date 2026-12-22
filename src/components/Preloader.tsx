@@ -18,8 +18,6 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const name = "Paulo Henrique";
-
   return (
     <AnimatePresence onExitComplete={onDone}>
       {!done && (
@@ -28,37 +26,56 @@ export function Preloader({ onDone }: { onDone: () => void }) {
           role="status"
           aria-label="Carregando portfólio"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: 0.95, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
         >
-          <span className="preloader-mark" aria-hidden="true">
-            PH
-          </span>
-          <div className="preloader-name" aria-hidden="true">
-            {name.split("").map((c, i) => (
-              <motion.span
-                key={i}
-                initial={{ y: "110%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.15 + i * 0.045, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {c === " " ? "\u00A0" : c}
-              </motion.span>
-            ))}
+          <div className="preloader-art" aria-hidden="true">
+            <span className="preloader-loop" />
+            <span className="preloader-shape" />
+            <span className="preloader-spark">✳</span>
+            <span className="preloader-sticker">IDEIA ↗ INTERFACE</span>
           </div>
-          <motion.p
-            className="preloader-role"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.8 }}
-          >
-            Desenvolvedor Full Stack
-          </motion.p>
+          <div className="preloader-content">
+            <motion.span
+              className="preloader-mark"
+              aria-hidden="true"
+              initial={{ scale: 0, rotate: -18 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ delay: 0.12, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            >
+              PH
+            </motion.span>
+            <motion.h1
+              className="preloader-name"
+              aria-hidden="true"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Paulo Henrique
+            </motion.h1>
+            <motion.p
+              className="preloader-role"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35, duration: 0.35 }}
+            >
+              UI/UX DESIGN <b>×</b> FRONT-END <b>×</b> FULL STACK
+            </motion.p>
+            <div
+              className="preloader-track"
+              role="progressbar"
+              aria-label="Carregamento do portfólio"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={count}
+            >
+              <div style={{ transform: `scaleX(${count / 100})` }} />
+            </div>
+          </div>
           <div className="preloader-foot" aria-hidden="true">
-            <span>Portfólio {new Date().getFullYear()}</span>
+            <span>DESIGN · CÓDIGO · EXPERIÊNCIA</span>
+            <span>PORTFÓLIO {new Date().getFullYear()}</span>
             <span className="preloader-count">{String(count).padStart(3, "0")}</span>
-          </div>
-          <div className="preloader-line" aria-hidden="true">
-            <div style={{ transform: `scaleX(${count / 100})` }} />
           </div>
         </motion.div>
       )}

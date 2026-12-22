@@ -1,9 +1,21 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Moon, Sun } from "lucide-react";
+
+type Theme = "light" | "dark";
+
+function getSavedTheme(): Theme {
+  try {
+    return window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light";
+  } catch (error) {
+    console.warn("Não foi possível recuperar a preferência de tema.", error);
+    return "light";
+  }
+}
 
 export const sections = [
   { id: "sobre", label: "Sobre" },
   { id: "projetos", label: "Projetos" },
+  { id: "valor", label: "Valor" },
   { id: "stack", label: "Stack" },
   { id: "contato", label: "Contato" },
 ];
@@ -16,6 +28,20 @@ export function goTo(id: string) {
 export function Nav() {
   const [active, setActive] = useState("inicio");
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState<Theme>(getSavedTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#11151d" : "#ffffff");
+
+    try {
+      window.localStorage.setItem("portfolio-theme", theme);
+    } catch (error) {
+      console.warn("Não foi possível salvar a preferência de tema.", error);
+    }
+  }, [theme]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -60,9 +86,21 @@ export function Nav() {
           </a>
         ))}
       </nav>
-      <a href="#contato" className="nav-cta" onClick={click("contato")}>
-        Contato <ArrowUpRight size={15} />
-      </a>
+      <div className="nav-actions">
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={() => setTheme((current) => (current === "light" ? "dark" : "light"))}
+          aria-label={`Ativar tema ${theme === "light" ? "escuro" : "claro"}`}
+          aria-pressed={theme === "dark"}
+          title={`Ativar tema ${theme === "light" ? "escuro" : "claro"}`}
+        >
+          {theme === "light" ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
+        </button>
+        <a href="#contato" className="nav-cta" onClick={click("contato")}>
+          Contato <ArrowUpRight size={15} />
+        </a>
+      </div>
     </header>
   );
 }
